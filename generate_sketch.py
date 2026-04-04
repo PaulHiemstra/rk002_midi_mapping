@@ -1,7 +1,12 @@
 """
 Generate an RK-002 Arduino sketch from a MIDI mapper JSON file.
 
-Usage: python generate.py <input.json> <output.ino>
+Usage: python generate_sketch.py <input.json> <output.ino>
+
+Mapping rules:
+- in_channel is the only mandatory field in every mapping.
+- Omitting an input filter field (program, cc, note) matches all values.
+- Omitting an output field (program, cc, note, velocity, value) mirrors the incoming value.
 """
 
 import json
@@ -10,18 +15,9 @@ from collections import defaultdict
 
 
 REQUIRED = {
-    "program_change": {
-        "in":  ["in_channel", "program"],
-        "out": ["channel", "program"],
-    },
-    "control_change": {
-        "in":  ["in_channel"],
-        "out": ["channel", "cc", "value"],
-    },
-    "note": {
-        "in":  ["in_channel"],
-        "out": ["channel", "note", "velocity"],
-    },
+    "program_change": {"in": ["in_channel"], "out": ["channel"]},
+    "control_change": {"in": ["in_channel"], "out": ["channel"]},
+    "note":           {"in": ["in_channel"], "out": ["channel"]},
 }
 
 
@@ -52,9 +48,11 @@ def render_program_change(mappings):
     lines = ["bool RK002_onProgramChange(byte channel, byte nr) {"]
     for m in mappings:
         ch = m["in_channel"] - 1
-        lines.append(f"  if (channel == {ch} && nr == {m['program']}) {{")
+        condition = f"channel == {ch} && nr == {m['program']}" if "program" in m else f"channel == {ch}"
+        lines.append(f"  if ({condition}) {{")
         for out in m["out"]:
-            lines.append(f"    RK002_sendProgramChange({out['channel'] - 1}, {out['program']});")
+            program = out.get("program", "nr")
+            lines.append(f"    RK002_sendProgramChange({out['channel'] - 1}, {program});")
         lines.append( "    return false;")
         lines.append( "  }")
     lines.append("  return true;")
@@ -66,10 +64,12 @@ def render_control_change(mappings):
     lines = ["bool RK002_onControlChange(byte channel, byte nr, byte value) {"]
     for m in mappings:
         ch = m["in_channel"] - 1
-        cc_filter = f"channel == {ch} && nr == {m['cc']}" if "cc" in m else f"channel == {ch}"
-        lines.append(f"  if ({cc_filter}) {{")
+        condition = f"channel == {ch} && nr == {m['cc']}" if "cc" in m else f"channel == {ch}"
+        lines.append(f"  if ({condition}) {{")
         for out in m["out"]:
-            lines.append(f"    RK002_sendControlChange({out['channel'] - 1}, {out['cc']}, {out['value']});")
+            cc    = out.get("cc",    "nr")
+            value = out.get("value", "value")
+            lines.append(f"    RK002_sendControlChange({out['channel'] - 1}, {cc}, {value});")
         lines.append( "    return false;")
         lines.append( "  }")
     lines.append("  return true;")
@@ -79,15 +79,17 @@ def render_control_change(mappings):
 
 def render_note(mappings):
     blocks = []
-    for callback, send_fn in [("RK002_onNoteOn", "RK002_sendNoteOn"),
+    for callback, send_fn in [("RK002_onNoteOn",  "RK002_sendNoteOn"),
                                ("RK002_onNoteOff", "RK002_sendNoteOff")]:
         lines = [f"bool {callback}(byte channel, byte key, byte velocity) {{"]
         for m in mappings:
             ch = m["in_channel"] - 1
-            note_filter = f"channel == {ch} && key == {m['note']}" if "note" in m else f"channel == {ch}"
-            lines.append(f"  if ({note_filter}) {{")
+            condition = f"channel == {ch} && key == {m['note']}" if "note" in m else f"channel == {ch}"
+            lines.append(f"  if ({condition}) {{")
             for out in m["out"]:
-                lines.append(f"    {send_fn}({out['channel'] - 1}, {out['note']}, {out['velocity']});")
+                note     = out.get("note",     "key")
+                velocity = out.get("velocity", "velocity")
+                lines.append(f"    {send_fn}({out['channel'] - 1}, {note}, {velocity});")
             lines.append( "    return false;")
             lines.append( "  }")
         lines.append("  return true;")

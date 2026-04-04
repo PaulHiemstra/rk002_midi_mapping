@@ -3,10 +3,9 @@
     {
       "type": "program_change",
       "in_channel": 1,
-      "program": 42,
       "out": [
-        { "channel": 2, "program": 1 },
-        { "channel": 3, "program": 5 }
+        { "channel": 2 },
+        { "channel": 3 }
       ]
     },
     {
