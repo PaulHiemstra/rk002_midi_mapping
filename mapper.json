@@ -1,0 +1,30 @@
+{
+  "mappings": [
+    {
+      "type": "program_change",
+      "in_channel": 1,
+      "program": 42,
+      "out": [
+        { "channel": 2, "program": 1 },
+        { "channel": 3, "program": 5 }
+      ]
+    },
+    {
+      "type": "control_change",
+      "in_channel": 1,
+      "cc": 7,
+      "out": [
+        { "channel": 2, "cc": 7, "value": 64 },
+        { "channel": 3, "cc": 11, "value": 100 }
+      ]
+    },
+    {
+      "type": "note",
+      "in_channel": 1,
+      "out": [
+        { "channel": 2, "note": 60, "velocity": 100 },
+        { "channel": 3, "note": 64, "velocity": 80 }
+      ]
+    }
+  ]
+}

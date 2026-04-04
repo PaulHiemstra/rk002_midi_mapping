@@ -1,0 +1,13 @@
+{
+  "mappings": [
+    {
+      "type": "program_change",
+      "in_channel": 1,
+      "program": 1,
+      "out": [
+        { "channel": 2, "program": 1 },
+        { "channel": 3, "program": 2 }
+      ]
+    }
+  ]
+}
