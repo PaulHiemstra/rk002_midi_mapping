@@ -1,7 +1,5 @@
 #include <RK002.h>
 
-RK002_DECLARE_INFO("PC Mapper", "you@email.com", "1.0", "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
-
 #define IN_CHANNEL  0  // listen on MIDI ch 1 (0-based)
 #define OUT_CHANNEL_A 1  // send to MIDI ch 2
 #define OUT_CHANNEL_B 2  // send to MIDI ch 3

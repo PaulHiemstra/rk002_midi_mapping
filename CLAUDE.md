@@ -21,8 +21,9 @@ The mapper runs on a Retrokits RK-002 smart MIDI cable — an Arduino-programmab
 Every sketch must include:
 ```cpp
 #include <RK002.h>
-RK002_DECLARE_INFO("name", "author@email.com", "1.0", "uuid")
 ```
+
+`RK002_DECLARE_INFO("name", "author@email.com", "1.0", "uuid")` is optional — it is only needed when uploading via the Arduino IDE. The web-based DUY editor does not require it.
 
 ### MIDI Callbacks (return `false` to suppress passthrough, `true` to pass through)
 
