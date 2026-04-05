@@ -48,10 +48,10 @@ def render_program_change(mappings):
     lines = ["bool RK002_onProgramChange(byte channel, byte nr) {"]
     for m in mappings:
         ch = m["in_channel"] - 1
-        condition = f"channel == {ch} && nr == {m['program']}" if "program" in m else f"channel == {ch}"
+        condition = f"channel == {ch} && nr == {m['program'] - 1}" if "program" in m else f"channel == {ch}"
         lines.append(f"  if ({condition}) {{")
         for out in m["out"]:
-            program = out.get("program", "nr")
+            program = f"{out['program'] - 1}" if "program" in out else "nr"
             lines.append(f"    RK002_sendProgramChange({out['channel'] - 1}, {program});")
         lines.append( "    return false;")
         lines.append( "  }")
@@ -67,8 +67,8 @@ def render_control_change(mappings):
         condition = f"channel == {ch} && nr == {m['cc']}" if "cc" in m else f"channel == {ch}"
         lines.append(f"  if ({condition}) {{")
         for out in m["out"]:
-            cc    = out.get("cc",    "nr")
-            value = out.get("value", "value")
+            cc    = f"{out['cc']}"    if "cc"    in out else "nr"
+            value = f"{out['value']}" if "value" in out else "value"
             lines.append(f"    RK002_sendControlChange({out['channel'] - 1}, {cc}, {value});")
         lines.append( "    return false;")
         lines.append( "  }")
@@ -87,8 +87,8 @@ def render_note(mappings):
             condition = f"channel == {ch} && key == {m['note']}" if "note" in m else f"channel == {ch}"
             lines.append(f"  if ({condition}) {{")
             for out in m["out"]:
-                note     = out.get("note",     "key")
-                velocity = out.get("velocity", "velocity")
+                note     = f"{out['note']}"     if "note"     in out else "key"
+                velocity = f"{out['velocity']}" if "velocity" in out else "velocity"
                 lines.append(f"    {send_fn}({out['channel'] - 1}, {note}, {velocity});")
             lines.append( "    return false;")
             lines.append( "  }")
