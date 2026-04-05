@@ -47,12 +47,12 @@ def validate(config):
 def render_program_change(mappings):
     lines = ["bool RK002_onProgramChange(byte channel, byte nr) {"]
     for m in mappings:
-        ch = m["in_channel"] - 1
-        condition = f"channel == {ch} && nr == {m['program'] - 1}" if "program" in m else f"channel == {ch}"
+        ch = m["in_channel"]
+        condition = f"channel == {ch} && nr == {m['program']}" if "program" in m else f"channel == {ch}"
         lines.append(f"  if ({condition}) {{")
         for out in m["out"]:
-            program = f"{out['program'] - 1}" if "program" in out else "nr"
-            lines.append(f"    RK002_sendProgramChange({out['channel'] - 1}, {program});")
+            program = f"{out['program']}" if "program" in out else "nr"
+            lines.append(f"    RK002_sendProgramChange({out['channel']}, {program});")
         lines.append( "    return false;")
         lines.append( "  }")
     lines.append("  return true;")
@@ -63,13 +63,13 @@ def render_program_change(mappings):
 def render_control_change(mappings):
     lines = ["bool RK002_onControlChange(byte channel, byte nr, byte value) {"]
     for m in mappings:
-        ch = m["in_channel"] - 1
+        ch = m["in_channel"]
         condition = f"channel == {ch} && nr == {m['cc']}" if "cc" in m else f"channel == {ch}"
         lines.append(f"  if ({condition}) {{")
         for out in m["out"]:
             cc    = f"{out['cc']}"    if "cc"    in out else "nr"
             value = f"{out['value']}" if "value" in out else "value"
-            lines.append(f"    RK002_sendControlChange({out['channel'] - 1}, {cc}, {value});")
+            lines.append(f"    RK002_sendControlChange({out['channel']}, {cc}, {value});")
         lines.append( "    return false;")
         lines.append( "  }")
     lines.append("  return true;")
@@ -83,13 +83,13 @@ def render_note(mappings):
                                ("RK002_onNoteOff", "RK002_sendNoteOff")]:
         lines = [f"bool {callback}(byte channel, byte key, byte velocity) {{"]
         for m in mappings:
-            ch = m["in_channel"] - 1
+            ch = m["in_channel"]
             condition = f"channel == {ch} && key == {m['note']}" if "note" in m else f"channel == {ch}"
             lines.append(f"  if ({condition}) {{")
             for out in m["out"]:
                 note     = f"{out['note']}"     if "note"     in out else "key"
                 velocity = f"{out['velocity']}" if "velocity" in out else "velocity"
-                lines.append(f"    {send_fn}({out['channel'] - 1}, {note}, {velocity});")
+                lines.append(f"    {send_fn}({out['channel']}, {note}, {velocity});")
             lines.append( "    return false;")
             lines.append( "  }")
         lines.append("  return true;")
