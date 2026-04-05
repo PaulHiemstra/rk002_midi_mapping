@@ -1,0 +1,103 @@
+{
+  "mappings": [
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 0,
+      "out": [
+        { "channel": 1, "program": 0 },
+        { "channel": 2, "program": 1 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 1,
+      "out": [
+        { "channel": 1, "program": 0 },
+        { "channel": 2, "program": 1 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 2,
+      "out": [
+        { "channel": 1, "program": 0 },
+        { "channel": 2, "program": 1 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 5,
+      "out": [
+        { "channel": 1, "program": 1 },
+        { "channel": 2, "program": 2 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 6,
+      "out": [
+        { "channel": 1, "program": 1 },
+        { "channel": 2, "program": 3 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 7,
+      "out": [
+        { "channel": 1, "program": 1 },
+        { "channel": 2, "program": 2 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 8,
+      "out": [
+        { "channel": 1, "program": 1 },
+        { "channel": 2, "program": 2 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 10,
+      "out": [
+        { "channel": 1, "program": 2 },
+        { "channel": 2, "program": 4 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 11,
+      "out": [
+        { "channel": 1, "program": 3 },
+        { "channel": 2, "program": 6 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 12,
+      "out": [
+        { "channel": 1, "program": 3 },
+        { "channel": 2, "program": 6 }
+      ]
+    },
+    {
+      "type": "program_change",
+      "in_channel": 0,
+      "program": 13,
+      "out": [
+        { "channel": 1, "program": 4 },
+        { "channel": 2, "program": 5 }
+      ]
+    }
+  ]
+}
