@@ -11,6 +11,8 @@ My solution was to write my own mapper that runs on a [Retrokits RK-002](https:/
 
 This repository allows you to quickly create the Arduino C++ code that can run on the RK-002. 
 
+**Acknowledgements** I am a data scientist in my day job, but you might be surprised that I am quite skeptical towards the claims of big American tech firms when it comes to what AI can and cannot do. But Claude Code has been instrumental in quickly getting this tool together. It did require me working closely with the agent to get the most out of it. But the sketch generation script was vibe coded, and I checked its quality by running the appropriate tests. 
+
 ---
 
 ## Mapping Format
